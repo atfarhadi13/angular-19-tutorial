@@ -9,21 +9,7 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
-  
-  userName = signal('anil')
-  count = signal(0)
-  displayHeading = false
+ users = ['Anil', 'Sam', 'Peter', 'Bruce', 'Smith', 'John', 'Vinay', "Bhasker", 'Praween']
 
-  constructor(){
-    effect(() => {
-      if(this.count() == 2){
-        this.displayHeading = true;
-        setTimeout(() => {
-          this.displayHeading = false
-        }, 2000)
-      }else{
-        this.displayHeading = false
-      }
-    })
-  }
+//  users = []
 }

@@ -1,9 +1,27 @@
 <h1>Effect in angular</h1>
 
-<h1>{{count()}}</h1>
+@for(user of users; track user; let e = $even; let o = $odd){
+    @if($first || $last){
+        <h3 style="background-color: green;">
+            This is User No {{$index}} and name is {{user}}
+        </h3>
+    }@else {
+        <h3>
+           This is User No {{$index}} and name is {{user}} 
+        </h3>
+    }
 
-<button (click)="count.set(count() + 1)">Update userName</button>
+    <!-- @if(e){
+        <h3 style="background-color: #ddd;">
+            This is User No {{$index}} and name is {{user}}
+        </h3>
+    }
 
-@if(displayHeading){
-    <h1 style="background-color: green;">Main Heading</h1>
+    @if(o){
+        <h3 style="background-color: greenyellow;">
+            This is User No {{$index}} and name is {{user}}
+        </h3>
+    } -->
+}@empty {
+    <h3>No records found</h3>
 }

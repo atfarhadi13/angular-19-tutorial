@@ -1,34 +1,19 @@
-<h1>Switch Statement</h1>
+<h1>For Loop in Template File</h1>
 
-<button (click)="handleColor('red')">Red</button>
-<button (click)="handleColor('blue')">Blue</button>
-<button (click)="handleColor('green')">Green</button>
-<button (click)="handleColor('yellow')">Yellow</button>
+@for(user of users; track user){
+    <h2>
+        {{user}}
+    </h2>
+}
 
-<input type="text" placeholder="enter color" (input)="changeColor($event)">
+<hr>
 
-@switch (color) {
-    @case('red'){
-        <h1 style="background-color: red;">
-           Red Color 
-        </h1>
-    }
-    @case('blue'){
-        <h1 style="background-color: blue;">
-           Blue Color 
-        </h1>
-    }
-    @case('green'){
-        <h1 style="background-color: green;">
-           Green Color 
-        </h1>
-    }
-    @case('yellow'){
-        <h1 style="background-color: yellow;">
-           Yellow Color 
-        </h1>
-    }
-    @default {
-        <h1 style="background-color: black;color: white;">Unknown Color</h1>
-    }
+@for(student of students;track student.name;let id=$index){
+    <h2>
+        <span>{{id + 1}} {{""}}</span>
+        <span>{{student.name}}</span>
+        <span>{{student.age}}</span>
+        <span>{{student.email}}</span>
+        <button (click)="getName(student.name)">Get Name</button>
+    </h2>
 }

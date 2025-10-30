@@ -1,4 +1,4 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, computed, effect, Signal, signal, WritableSignal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 
@@ -9,23 +9,15 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
-  data = 100;
-  count = signal(10);
+  //data = signal<number | string > (10)
+  // data: WritableSignal<number | string> = signal(10);
+  data: WritableSignal<number> = signal(10);
 
-  constructor(){
-    effect(() => {
-      console.log(this.count())
-    })
+  count : Signal<number> = computed(() => 20)
+
+  updateValue(){
+    //this.data.set("Hello");
+    this.data.update(val => val+10)
   }
 
-  updateValue(val : string){
-    //this.data = 200
-    //this.count.set(100)
-
-    if(val == 'dec'){
-      this.count.set(this.count() - 1)
-    }else if(val == 'inc'){
-      this.count.set(this.count() + 1)
-    }
-  }
 }

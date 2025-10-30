@@ -1,13 +1,16 @@
-<h1>Get and Set Input field Value</h1>
+<style>
+    h2 {
+        color : orange;
+        background-color: black;
+    }
+</style>
 
-<h2>{{ username }}</h2>
+<h1>Style Rules and Option</h1>
 
-<input type="text" 
-value="{{username}}"
-#userNameField
-(input)="getUserName($event)" 
-placeholder="enter user name">
-<br><br>
+<app-profile></app-profile>
 
-<button (click)="setUserName()">Set user name</button>
-<button (click)="getUserNameWithTemplate(userNameField.value)">Get user name</button>
+<h1>Headin 2</h1>
+<h2>Heading Tag 2</h2>
+<h2>Apple</h2>
+
+<h3 style="background-color: gold;color: black;font-size: 50px;">This is heading 3</h3>

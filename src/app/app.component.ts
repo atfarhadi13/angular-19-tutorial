@@ -11,30 +11,18 @@ import { ProfileComponent } from "./profile/profile";
   styleUrl: './app.component.css'
 })
 export class App {
-  handleClickEvent(){
-    alert("Button clicked!");
+  username = "";
 
-    this.otherFunction()
+  getUserName(event : Event){
+    this.username = (event.target as HTMLInputElement).value;
   }
 
-  otherFunction(){
-    console.log('other function called');
+  setUserName(){
+    this.username = "Ali Tareq"
   }
 
-  sum(x : number, y : number){
-    let z : number | string = 10
-    console.log(x + y)
-  }
-
-  count = 0;
-
-  handleCounter(val : string){
-    if(val == 'minus'){
-      this.count -=1
-    }else if (val == 'plus'){
-      this.count +=1
-    }else{
-      this.count = 0
-    }
+  getUserNameWithTemplate(val : string){
+      this.username = val
+      console.log(this.username)
   }
 }

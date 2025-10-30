@@ -9,15 +9,21 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
-  //data = signal<number | string > (10)
-  // data: WritableSignal<number | string> = signal(10);
-  data: WritableSignal<number> = signal(10);
+  
+  userName = signal('anil')
+  count = signal(0)
+  displayHeading = false
 
-  count : Signal<number> = computed(() => 20)
-
-  updateValue(){
-    //this.data.set("Hello");
-    this.data.update(val => val+10)
+  constructor(){
+    effect(() => {
+      if(this.count() == 2){
+        this.displayHeading = true;
+        setTimeout(() => {
+          this.displayHeading = false
+        }, 2000)
+      }else{
+        this.displayHeading = false
+      }
+    })
   }
-
 }

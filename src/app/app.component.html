@@ -1,7 +1,9 @@
-<h1>DataTypes Of Signals</h1>
+<h1>Effect in angular</h1>
 
-<!-- <h2>{{count()}}</h2> -->
- 
-<h2>{{data()}}</h2>
+<h1>{{count()}}</h1>
 
-<button (click)="updateValue()">Update</button>
+<button (click)="count.set(count() + 1)">Update userName</button>
+
+@if(displayHeading){
+    <h1 style="background-color: green;">Main Heading</h1>
+}

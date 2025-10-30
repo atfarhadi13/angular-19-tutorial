@@ -1,14 +1,31 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { Profile } from './profile/profile';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Profile],
+  imports: [RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class App {
-  
+  display = true;
+  val = 10
+  displayOneDiv = true
+
+  hide(){
+    this.display = false
+  }
+
+  show(){
+    this.display = true
+  }
+
+  toggle(){
+    this.display = !this.display;
+  }
+
+  toggleDivs(){
+    this.displayOneDiv = !this.displayOneDiv;
+  }
 }

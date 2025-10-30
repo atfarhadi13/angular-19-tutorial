@@ -1,16 +1,38 @@
-<style>
-    h2 {
-        color : orange;
-        background-color: black;
-    }
-</style>
+<h1>If Else | Control Flow</h1>
 
-<h1>Style Rules and Option</h1>
+<!-- @if(val == 10){
+    <div style="background-color: gold;height: 200px;width: 200px;">
 
-<app-profile></app-profile>
+    </div>
+} -->
 
-<h1>Headin 2</h1>
-<h2>Heading Tag 2</h2>
-<h2>Apple</h2>
+<button (click)="hide()">Hide</button>
+<button (click)="show()">Show</button>
+<button (click)="toggle()">Toggle</button>
 
-<h3 style="background-color: gold;color: black;font-size: 50px;">This is heading 3</h3>
+<button (click)="toggle()">
+    {{
+        display? 'hide' : 'show'
+    }}
+</button>
+
+@if(display){
+    <div style="background-color: green;height: 200px;width: 200px;">
+
+    </div>
+}
+
+<hr>
+
+<button (click)="toggleDivs()">Toggle Div</button>
+
+@if(displayOneDiv){
+<div style="background-color: blue;height: 100px;width: 100px;">
+
+</div>
+}
+@else {
+<div style="background-color: red;height: 100px;width: 100px;">
+    
+</div>
+}

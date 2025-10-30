@@ -1,38 +1,34 @@
-<h1>If Else | Control Flow</h1>
+<h1>Switch Statement</h1>
 
-<!-- @if(val == 10){
-    <div style="background-color: gold;height: 200px;width: 200px;">
+<button (click)="handleColor('red')">Red</button>
+<button (click)="handleColor('blue')">Blue</button>
+<button (click)="handleColor('green')">Green</button>
+<button (click)="handleColor('yellow')">Yellow</button>
 
-    </div>
-} -->
+<input type="text" placeholder="enter color" (input)="changeColor($event)">
 
-<button (click)="hide()">Hide</button>
-<button (click)="show()">Show</button>
-<button (click)="toggle()">Toggle</button>
-
-<button (click)="toggle()">
-    {{
-        display? 'hide' : 'show'
-    }}
-</button>
-
-@if(display){
-    <div style="background-color: green;height: 200px;width: 200px;">
-
-    </div>
-}
-
-<hr>
-
-<button (click)="toggleDivs()">Toggle Div</button>
-
-@if(displayOneDiv){
-<div style="background-color: blue;height: 100px;width: 100px;">
-
-</div>
-}
-@else {
-<div style="background-color: red;height: 100px;width: 100px;">
-    
-</div>
+@switch (color) {
+    @case('red'){
+        <h1 style="background-color: red;">
+           Red Color 
+        </h1>
+    }
+    @case('blue'){
+        <h1 style="background-color: blue;">
+           Blue Color 
+        </h1>
+    }
+    @case('green'){
+        <h1 style="background-color: green;">
+           Green Color 
+        </h1>
+    }
+    @case('yellow'){
+        <h1 style="background-color: yellow;">
+           Yellow Color 
+        </h1>
+    }
+    @default {
+        <h1 style="background-color: black;color: white;">Unknown Color</h1>
+    }
 }

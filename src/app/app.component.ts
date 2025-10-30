@@ -9,23 +9,13 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
-  display = true;
-  val = 10
-  displayOneDiv = true
+  color = 'gold'
 
-  hide(){
-    this.display = false
+  handleColor(val : string){
+    this.color = val;
   }
 
-  show(){
-    this.display = true
-  }
-
-  toggle(){
-    this.display = !this.display;
-  }
-
-  toggleDivs(){
-    this.displayOneDiv = !this.displayOneDiv;
+  changeColor(event : Event){
+    this.color = (event.target as HTMLInputElement).value;
   }
 }

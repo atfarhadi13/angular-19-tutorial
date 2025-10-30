@@ -9,15 +9,18 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
-  //data = signal<number | string > (10)
-  // data: WritableSignal<number | string> = signal(10);
-  data: WritableSignal<number> = signal(10);
+  x = signal(20)
+  y = signal(30)
 
-  count : Signal<number> = computed(() => 20)
+  z = computed(() => this.x() + this.y())
 
   updateValue(){
-    //this.data.set("Hello");
-    this.data.update(val => val+10)
+    console.log(this.z())
+    this.x.set(100)
+    console.log(this.z())
   }
 
+  updateXValue(){
+    this.x.set(1000)
+  }
 }

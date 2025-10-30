@@ -1,28 +1,13 @@
-<h1>Event in Angular</h1>
+<h1>Basics Of Signals</h1>
 
-<button class="btn" name="login" (click)="handleEvent($event)">Click Me</button>
+<!-- <h2>{{data}}</h2>
 
-<br><br>
+<h2>{{count()}}</h2>
 
-<div (mouseenter)="handleEvent($event)"
-     style="background-color: green;height: 100px;width: 100px;"
->
+<button (click)="updateValue()">Update Value</button>-->
 
-</div>
+<button (click)="updateValue('dec')">Decrement</button>
 
-<br><br>
+<h2>{{count()}}</h2>
 
-<div (mouseleave)="handleEvent($event)"
-     style="background-color: red;height: 100px;width: 100px;"
->
-
-</div>
-
-<br><br>
-
-<input type="text" 
-       (input)="handleEvent($event)" 
-       (focus)="handleEvent($event)" 
-       (blur)="handleEvent($event)"
-        name="user"
->
+<button (click)="updateValue('inc')">Increment</button>

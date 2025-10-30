@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 
@@ -9,7 +9,23 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
-  handleEvent(event : Event){
-    console.log("function called", event.type);
+  data = 100;
+  count = signal(10);
+
+  constructor(){
+    effect(() => {
+      console.log(this.count())
+    })
+  }
+
+  updateValue(val : string){
+    //this.data = 200
+    //this.count.set(100)
+
+    if(val == 'dec'){
+      this.count.set(this.count() - 1)
+    }else if(val == 'inc'){
+      this.count.set(this.count() + 1)
+    }
   }
 }

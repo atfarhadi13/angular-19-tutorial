@@ -9,7 +9,11 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class App {
- users = ['Anil', 'Sam', 'Peter', 'Bruce', 'Smith', 'John', 'Vinay', "Bhasker", 'Praween']
+  name = "tareq"
 
-//  users = []
+  changeName(event : Event){
+    const val = (event.target as HTMLInputElement).value;
+
+    this.name = val;
+  }
 }

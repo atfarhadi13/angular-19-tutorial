@@ -1,34 +1,27 @@
+// src/app/app.component.ts
 import { Component } from '@angular/core';
-import { DefaultChildComponent } from './default-child.component';
-import { OnPushChildComponent } from './onpush-child.component';
+import { AppIfDirective } from './app-if.directive';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DefaultChildComponent, OnPushChildComponent],
+  imports: [AppIfDirective],
   template: `
-    <h1>Angular Change Detection Example</h1>
+    <h1>Custom Structural Directive Example</h1>
 
-    <p><strong>Parent name:</strong> {{ user.name }}</p>
+    <button (click)="toggle()">Toggle Condition</button>
+    <p>Condition: {{ show }}</p>
 
-    <button (click)="updateName()">Change name (mutate object)</button>
-    <button (click)="replaceUser()">Replace user (new object)</button>
+    <div *appIf="show" style="padding:10px; background:#e0f7fa;">
+      ✅ This block is visible when condition is TRUE
+    </div>
 
-    <hr />
-    <app-default-child [user]="user"></app-default-child>
-    <app-onpush-child [user]="user"></app-onpush-child>
+    <div *appIf="!show" style="padding:10px; background:#ffcdd2;">
+      ❌ This block is visible when condition is FALSE
+    </div>
   `,
 })
 export class App {
-  user = { name: 'Amin Nasiri' };
-
-  updateName() {
-    // Mutating the same object (won’t trigger OnPush)
-    this.user.name = 'Updated at ' + new Date().toLocaleTimeString();
-  }
-
-  replaceUser() {
-    // Replacing object reference (will trigger OnPush)
-    this.user = { ...this.user, name: 'New Object at ' + new Date().toLocaleTimeString() };
-  }
+  show = true;
+  toggle() { this.show = !this.show; }
 }

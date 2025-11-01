@@ -1,9 +1,17 @@
-<h1>Two way Binding</h1>
+<header style="background:#54B435;color:white;padding:1rem;">
+  <h2>{{ title }}</h2>
+  <nav>
+    <a routerLink="/" style="margin-right:10px;color:white;">Home</a>
+    <a routerLink="/dashboard" style="margin-right:10px;color:white;">Dashboard</a>
+    <a routerLink="/admin" style="margin-right:10px;color:white;">Admin</a>
+    <a routerLink="/reports" style="color:white;">Reports</a>
+  </nav>
+</header>
 
-<!-- <input type="text" [(ngModel)]="name" placeholder="enter name">
+<main style="padding:1.5rem;">
+  <router-outlet></router-outlet>
+</main>
 
-<h1>{{name}}</h1> -->
-
-<input type="text" placeholder="enter name" (input)="changeName($event)">
-
-<h1>{{name}}</h1>
+<footer style="background:#f7f9fe;text-align:center;padding:1rem;">
+  <small>&copy; 2025 Muzzomo — Route Guard Demo</small>
+</footer>
